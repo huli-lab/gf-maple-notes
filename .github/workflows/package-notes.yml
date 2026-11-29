@@ -1,0 +1,21 @@
+name: Package notes
+on:
+  repository_dispatch:
+    types:
+      - vercel.deployment.ready
+      - vercel.project.prj_A2rSsbBHbPfzTUdyCliNrJdlwrqo.deployment.ready
+      - vercel.project.prj_vNWrA7ZlGe5Tf0PqwACtLTJTkgJS.deployment.ready
+
+jobs:
+  package-notes:
+    name: Package notes
+    runs-on: ubuntu-latest
+    if: github.event.client_payload.environment == 'preview'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.client_payload.git.sha }}
+      - name: Discover packages
+        run: |
+          PACKAGES="$(node utils/get-packages.js)"
+          echo "Discovered packages: $PACKAGES"
