@@ -1,0 +1,16 @@
+name: notify
+on:
+  repository_dispatch:
+permissions: {}
+jobs:
+  show:
+    runs-on: ubuntu-latest
+    steps:
+      - name: show
+        env:
+          EV: ${{ github.event.action }}
+          PL: ${{ toJSON(github.event.client_payload) }}
+          SENDER: ${{ github.event.sender.login }}
+        run: |
+          echo "action=$EV sender=$SENDER"
+          echo "$PL"
